@@ -1,0 +1,896 @@
+{%- macro icon(name) -%}
+<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == 'globe' -%}
+  <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+{%- elif name == 'smartphone' -%}
+  <rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 18h.01"/>
+{%- elif name == 'layers' -%}
+  <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+{%- elif name == 'cpu' -%}
+  <rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+{%- elif name == 'palette' -%}
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+{%- elif name == 'trending' -%}
+  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+{%- elif name == 'zap' -%}
+  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+{%- elif name == 'shield' -%}
+  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>
+{%- elif name == 'landmark' -%}
+  <line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7 12 2"/>
+{%- elif name == 'wallet' -%}
+  <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+{%- elif name == 'code' -%}
+  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+{%- elif name == 'users' -%}
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+{%- elif name == 'cart' -%}
+  <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+{%- elif name == 'compass' -%}
+  <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+{%- elif name == 'receipt' -%}
+  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8M8 11h8M8 15h5"/>
+{%- elif name == 'graduation' -%}
+  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+{%- elif name == 'building' -%}
+  <rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M16 10h.01M8 10h.01M12 14h.01M16 14h.01M8 14h.01"/>
+{%- elif name == 'award' -%}
+  <circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+{%- elif name == 'sliders' -%}
+  <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>
+{%- elif name == 'headphones' -%}
+  <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+{%- elif name == 'target' -%}
+  <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+{%- elif name == 'phone' -%}
+  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+{%- elif name == 'mail' -%}
+  <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+{%- elif name == 'clock' -%}
+  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+{%- elif name == 'check' -%}
+  <polyline points="20 6 9 17 4 12"/>
+{%- elif name == 'arrow' -%}
+  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+{%- elif name == 'chev' -%}
+  <polyline points="6 9 12 15 18 9"/>
+{%- elif name == 'cloud' -%}
+  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+{%- elif name == 'workflow' -%}
+  <rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="3" width="6" height="6" rx="1.5"/><rect x="9" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9"/><line x1="12" y1="12" x2="12" y2="15"/>
+{%- elif name == 'whatsapp' -%}
+  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.5 9.2c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.3l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.6c.2-.2.4-.2.7-.1l1.5.7c.2.1.3.3.3.5v.5c0 .4-.4 1-.9 1.2-.6.2-1.5.3-3.1-.4-1.6-.7-3-2.3-3.8-3.8-.6-1.1-.7-2.2-.3-3 .2-.3.4-.6.6-.7Z"/>
+{%- elif name == 'bot' -%}
+  <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>
+{%- elif name == 'send' -%}
+  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+{%- elif name == 'close' -%}
+  <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+{%- elif name == 'sun' -%}
+  <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+{%- elif name == 'moon' -%}
+  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+{%- elif name == 'search' -%}
+  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+{%- elif name == 'copy' -%}
+  <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+{%- endif -%}
+</svg>
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mitradeep Technologies — Software development, mobile apps, custom SaaS, AI automation, Cloud-Based Solutions, Salesforce & ServiceNow, digital marketing, and ready-to-launch fintech & enterprise software.">
+  <meta name="theme-color" content="#0b1426">
+  <title>Mitradeep Technologies — Software, Cloud, Salesforce, ServiceNow &amp; AI Solutions</title>
+  <link rel="stylesheet" href="/static/css/tailwind.css">
+  <link rel="stylesheet" href="/static/css/site.css">
+  <script src="/static/js/site.js" defer></script>
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <p class="topbar-msg"><span class="pulse-dot" aria-hidden="true"></span> Web, Apps, Cloud, Salesforce &amp; ServiceNow, AI &amp; White-Label Software</p>
+      <div class="topbar-links">
+        <a href="tel:+917742315274">{{ icon('phone') }} {{ contact_phone }}</a>
+        <a href="mailto:{{ contact_email }}">{{ icon('mail') }} {{ contact_email }}</a>
+        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="topbar-wa">{{ icon('whatsapp') }} WhatsApp</a>
+        <a href="#contact" class="topbar-cta">Book Free Demo →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="Mitradeep Technologies home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-text">
+          <strong>mitradeep<span class="brand-dot">.</span></strong>
+          <small>TECHNOLOGIES</small>
+        </span>
+      </a>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <details class="nav-dd">
+          <summary>Services {{ icon('chev') }}</summary>
+          <div class="dd-panel dd-wide">
+            <div class="dd-head">IT &amp; Digital Engineering</div>
+            <div class="dd-grid">
+              {% for s in services %}
+              <a class="dd-item" href="#contact" data-service="{{ s.title }}" data-note="Hi Mitradeep team, I would like to discuss {{ s.title }} for my business.">
+                <span class="dd-icon tone-{{ s.color }}">{{ icon(s.icon) }}</span>
+                <span>
+                  <strong>{{ s.title }}</strong>
+                  <small>{{ s.bullets[0] }} · {{ s.bullets[1] }}</small>
+                </span>
+              </a>
+              {% endfor %}
+            </div>
+            <div class="dd-foot">
+              <a href="#services">View all services {{ icon('arrow') }}</a>
+            </div>
+          </div>
+        </details>
+
+        <details class="nav-dd">
+          <summary>Products {{ icon('chev') }}</summary>
+          <div class="dd-panel dd-mega">
+            <div class="dd-head">Ready-to-Launch White-Label Software</div>
+            <div class="dd-cols">
+              {% for cat in ['Fintech', 'Business', 'Enterprise'] %}
+              <div class="dd-col">
+                <span class="dd-cat">{{ cat }}</span>
+                {% for p in products if p.category == cat %}
+                <a class="dd-link" href="#contact" data-service="{{ p.title }}" data-note="Hi Mitradeep team, please share a live demo and pricing for {{ p.title }}.">{{ p.title }}</a>
+                {% endfor %}
+              </div>
+              {% endfor %}
+            </div>
+            <div class="dd-foot">
+              <a href="#products">Explore all {{ products|length }} products {{ icon('arrow') }}</a>
+            </div>
+          </div>
+        </details>
+
+        <a href="#platforms">Platforms</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme" aria-pressed="false" title="Toggle dark/light mode">
+          <span class="ic-moon">{{ icon('moon') }}</span>
+          <span class="ic-sun">{{ icon('sun') }}</span>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta" href="#contact">Get Free Quote ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="hero-badge"><span class="pulse-dot" aria-hidden="true"></span> IT, SOFTWARE, FINTECH &amp; DIGITAL PARTNER</span>
+          <h1>Smart Software &amp; <span class="grad-text">Digital Solutions</span> for Modern Businesses</h1>
+          <p class="hero-sub">From custom websites, mobile apps, and AI automation to ready-to-launch recharge, Nidhi/NBFC, loan, CRM, and e-commerce software — built to launch fast and scale securely.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#contact">Start Your Project {{ icon('arrow') }}</a>
+            <a class="btn btn-glass btn-lg" href="#products">Explore Software Products</a>
+          </div>
+          <div class="hero-trust">
+            <span>{{ icon('check') }} White-Label Ready</span>
+            <span>{{ icon('check') }} Secure Architecture</span>
+            <span>{{ icon('check') }} Dedicated Support</span>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Product Dashboard Mockup -->
+        <div class="hero-visual" aria-label="Interactive platform preview">
+          <div class="dash-card">
+            <div class="dash-top">
+              <div class="dash-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="dash-url">platform.mitradeep.app / command-center</span>
+              <span class="dash-live">● Live</span>
+            </div>
+            <div class="dash-tabs" role="tablist" aria-label="Preview modes">
+              <button type="button" class="dash-tab active" data-dash-tab="overview" role="tab" aria-selected="true">Overview</button>
+              <button type="button" class="dash-tab" data-dash-tab="fintech" role="tab" aria-selected="false">Fintech</button>
+              <button type="button" class="dash-tab" data-dash-tab="cloud" role="tab" aria-selected="false">Cloud &amp; CRM</button>
+            </div>
+            <div class="dash-body">
+              <div class="dash-side" aria-hidden="true">
+                <div class="dash-logo">M</div>
+                <span class="active"></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="dash-main">
+                <!-- Pane 1: Overview -->
+                <div class="dash-pane active" data-dash-pane="overview" role="tabpanel">
+                  <div class="dash-kpis">
+                    <div class="dk">
+                      <small>Active Modules</small>
+                      <strong>12+ Ready</strong>
+                      <span class="up">White-Label</span>
+                    </div>
+                    <div class="dk">
+                      <small>Core Services</small>
+                      <strong>8 Solutions</strong>
+                      <span class="up">End-to-End</span>
+                    </div>
+                    <div class="dk">
+                      <small>Architecture</small>
+                      <strong>API First</strong>
+                      <span class="up">Secured</span>
+                    </div>
+                  </div>
+                  <div class="dash-chart">
+                    <div class="chart-head">
+                      <strong>Unified Platform Suite</strong>
+                      <span>Cloud · SF/SN · Fintech · AI</span>
+                    </div>
+                    <div class="bar-group">
+                      <div class="bar b1"><span>Web</span></div>
+                      <div class="bar b2"><span>Apps</span></div>
+                      <div class="bar b3"><span>Cloud</span></div>
+                      <div class="bar b4"><span>SF/SN</span></div>
+                      <div class="bar b5"><span>AI</span></div>
+                      <div class="bar b6"><span>SEO</span></div>
+                    </div>
+                  </div>
+                  <div class="dash-rows">
+                    <div class="dr"><i class="dot blue"></i><span>Multi-Recharge &amp; Utility API Hub</span><b>Ready</b></div>
+                    <div class="dr"><i class="dot cyan"></i><span>Salesforce CRM &amp; ServiceNow ITSM</span><b>Live</b></div>
+                    <div class="dr"><i class="dot green"></i><span>Custom SaaS &amp; AI Support Copilot</span><b>Custom</b></div>
+                  </div>
+                </div>
+
+                <!-- Pane 2: Fintech -->
+                <div class="dash-pane" data-dash-pane="fintech" role="tabpanel" hidden>
+                  <div class="dash-kpis">
+                    <div class="dk">
+                      <small>Wallet Engine</small>
+                      <strong>2-Entry</strong>
+                      <span class="up">Audit Ready</span>
+                    </div>
+                    <div class="dk">
+                      <small>Lending Suite</small>
+                      <strong>Nidhi / NBFC</strong>
+                      <span class="up">EMI + KYC</span>
+                    </div>
+                    <div class="dk">
+                      <small>API Hub</small>
+                      <strong>AePS + Bill</strong>
+                      <span class="up">Multi-Route</span>
+                    </div>
+                  </div>
+                  <div class="dash-chart">
+                    <div class="chart-head">
+                      <strong>Fintech Product Coverage</strong>
+                      <span>White-Label Ready</span>
+                    </div>
+                    <div class="bar-group">
+                      <div class="bar b3"><span>Rech.</span></div>
+                      <div class="bar b2"><span>Nidhi</span></div>
+                      <div class="bar b5"><span>NBFC</span></div>
+                      <div class="bar b4"><span>Loans</span></div>
+                      <div class="bar b1"><span>AePS</span></div>
+                      <div class="bar b6"><span>MLM</span></div>
+                    </div>
+                  </div>
+                  <div class="dash-rows">
+                    <div class="dr"><i class="dot green"></i><span>Automated Commission Slabs</span><b>Active</b></div>
+                    <div class="dr"><i class="dot blue"></i><span>Member Shares, FD/RD &amp; Ledgers</span><b>Ready</b></div>
+                    <div class="dr"><i class="dot cyan"></i><span>Distributor &amp; Retailer Panels</span><b>Ready</b></div>
+                  </div>
+                </div>
+
+                <!-- Pane 3: Cloud & CRM -->
+                <div class="dash-pane" data-dash-pane="cloud" role="tabpanel" hidden>
+                  <div class="dash-kpis">
+                    <div class="dk">
+                      <small>Cloud Stack</small>
+                      <strong>AWS / Azure</strong>
+                      <span class="up">GCP Ready</span>
+                    </div>
+                    <div class="dk">
+                      <small>Enterprise</small>
+                      <strong>Salesforce</strong>
+                      <span class="up">CRM &amp; CPQ</span>
+                    </div>
+                    <div class="dk">
+                      <small>ITSM Flows</small>
+                      <strong>ServiceNow</strong>
+                      <span class="up">Automated</span>
+                    </div>
+                  </div>
+                  <div class="dash-chart">
+                    <div class="chart-head">
+                      <strong>CloudOps &amp; Integration Flow</strong>
+                      <span>Monitored &amp; Hardened</span>
+                    </div>
+                    <div class="bar-group">
+                      <div class="bar b4"><span>CI/CD</span></div>
+                      <div class="bar b3"><span>Scale</span></div>
+                      <div class="bar b1"><span>TLS</span></div>
+                      <div class="bar b2"><span>CRM</span></div>
+                      <div class="bar b5"><span>ITSM</span></div>
+                      <div class="bar b6"><span>Logs</span></div>
+                    </div>
+                  </div>
+                  <div class="dash-rows">
+                    <div class="dr"><i class="dot cyan"></i><span>Zero-Downtime Cloud Deployments</span><b>99.9%</b></div>
+                    <div class="dr"><i class="dot blue"></i><span>Bidirectional ERP &amp; API Sync</span><b>Active</b></div>
+                    <div class="dr"><i class="dot green"></i><span>Automated Backups &amp; Security QA</span><b>Armed</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-chip chip-a" aria-hidden="true">
+            <span class="chip-ic tone-emerald">{{ icon('shield') }}</span>
+            <div><strong>Security First</strong><small>CSP · CSRF · Rate Limiting</small></div>
+          </div>
+          <div class="float-chip chip-b" aria-hidden="true">
+            <span class="chip-ic tone-cyan">{{ icon('zap') }}</span>
+            <div><strong>Fast Go-Live</strong><small>Custom &amp; White-Label Builds</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlapping Stats Strip -->
+    <section class="stats-strip" aria-label="Platform highlights">
+      <div class="wrap">
+        <div class="stats-card">
+          {% for value, label, sub in stats %}
+          <div class="stat-item">
+            <strong class="stat-val" data-count="{{ value }}">{{ value }}</strong>
+            <span>{{ label }}</span>
+            <small>{{ sub }}</small>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology Strip -->
+    <section class="tech-strip" aria-label="Technologies we work with">
+      <div class="wrap tech-inner">
+        <span class="tech-label">TECHNOLOGIES &amp; STACK</span>
+        <div class="tech-pills">
+          {% for t in tech_stack %}
+          <span class="tech-pill">{{ t }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section bg-white">
+      <div class="wrap about-grid">
+        <div class="about-visual reveal">
+          <div class="about-panel">
+            <span class="eyebrow-tag">BUILT FOR GROWTH</span>
+            <h3>Engineering that connects business goals with reliable technology.</h3>
+            <ul class="check-list">
+              <li>{{ icon('check') }} End-to-end product design, development &amp; deployment</li>
+              <li>{{ icon('check') }} Ready-to-launch white-label software for faster starts</li>
+              <li>{{ icon('check') }} Clean APIs, mobile-first UI &amp; scalable databases</li>
+              <li>{{ icon('check') }} Direct communication &amp; structured agile delivery</li>
+            </ul>
+            <div class="about-badges">
+              <div><strong>Custom</strong><span>Built to your workflow</span></div>
+              <div><strong>White-Label</strong><span>Your brand &amp; domain</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-copy reveal">
+          <span class="kicker">ABOUT MITRADEEP TECHNOLOGIES</span>
+          <h2>Your Technology Partner from Idea to Scale.</h2>
+          <p class="lead">Mitradeep Technologies helps startups, SMEs, enterprises, NGOs, and service providers digitize operations with dependable software, modern websites, cloud systems, Salesforce/ServiceNow, mobile apps, and intelligent automation.</p>
+          <p class="muted">Whether you need a completely bespoke SaaS platform built from the ground up or want to launch quickly with customizable fintech, CRM, booking, or management software, we deliver clean engineering backed by dedicated post-launch support.</p>
+          <div class="mini-cards">
+            <div class="mini-card">
+              <span class="mini-ic tone-blue">{{ icon('target') }}</span>
+              <div><strong>Our Mission</strong><p>Deliver practical, secure, and high-performing digital systems that simplify daily operations.</p></div>
+            </div>
+            <div class="mini-card">
+              <span class="mini-ic tone-cyan">{{ icon('layers') }}</span>
+              <div><strong>Our Approach</strong><p>Combine modular architecture, intuitive design, and agile milestones for predictable launches.</p></div>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="#contact">Discuss Your Project {{ icon('arrow') }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Services Section -->
+    <section id="services" class="section bg-slate">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">OUR SERVICES</span>
+          <h2>End-to-End IT &amp; Digital Engineering</h2>
+          <p class="lead">Comprehensive development, design, AI, and digital growth services tailored to your roadmap.</p>
+        </div>
+
+        <div class="grid-4">
+          {% for s in services %}
+          <article class="service-card reveal">
+            <div class="sc-top">
+              <span class="icon-box tone-{{ s.color }}">{{ icon(s.icon) }}</span>
+              <span class="sc-num">{{ s.num }}</span>
+            </div>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.desc }}</p>
+            <ul class="sc-bullets">
+              {% for b in s.bullets %}
+              <li>{{ icon('check') }} {{ b }}</li>
+              {% endfor %}
+            </ul>
+            <a class="card-link" href="#contact" data-service="{{ s.title }}" data-note="Hi Mitradeep team, I would like a quote for {{ s.title }}.">Get Quote {{ icon('arrow') }}</a>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Ready-to-Launch Software Products -->
+    <section id="products" class="section bg-white">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">READY-TO-LAUNCH SOFTWARE</span>
+          <h2>White-Label Fintech &amp; Business Products</h2>
+          <p class="lead">Launch faster with customizable software suites designed for fintech networks, growing businesses, and multi-branch enterprises.</p>
+        </div>
+
+        <div class="products-toolbar">
+          <div class="filter-bar" role="tablist" aria-label="Filter software products by category">
+            {% for cat, count in product_categories %}
+            <button type="button" class="filter-btn{% if loop.first %} active{% endif %}" data-filter="{{ cat }}" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}">
+              {{ cat }} <span>{{ count }}</span>
+            </button>
+            {% endfor %}
+          </div>
+          <div class="search-wrap">
+            <span class="search-ic" aria-hidden="true">{{ icon('search') }}</span>
+            <label for="product-search" class="sr-only">Search software products</label>
+            <input id="product-search" type="search" placeholder="Search software (e.g. loan, gst, school)…" autocomplete="off">
+            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+          </div>
+        </div>
+        <p id="products-count" class="products-count" aria-live="polite">Showing {{ products|length }} of {{ products|length }} software solutions</p>
+
+        <div class="grid-3" id="products-grid">
+          {% for p in products %}
+          <article class="product-card reveal" data-category="{{ p.category }}" data-search="{{ (p.title ~ ' ' ~ p.desc ~ ' ' ~ p.category ~ ' ' ~ (p.tags|join(' ')))|lower }}">
+            <div class="pc-top">
+              <span class="icon-box tone-soft">{{ icon(p.icon) }}</span>
+              <span class="cat-badge cat-{{ p.category|lower }}">{{ p.category }}</span>
+            </div>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.desc }}</p>
+            <div class="tag-row">
+              {% for tag in p.tags %}
+              <span>{{ tag }}</span>
+              {% endfor %}
+            </div>
+            <div class="pc-foot">
+              <a class="card-link" href="#contact" data-service="{{ p.title }}" data-note="Hi Mitradeep team, please share a demo and customization options for {{ p.title }}.">Request Demo {{ icon('arrow') }}</a>
+              <span class="pc-wl">White-Label</span>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        <div id="products-empty" class="products-empty" hidden>
+          <p>No software modules matched your search.</p>
+          <button id="reset-filters" type="button" class="btn btn-primary btn-sm">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured SaaS Platforms & Solution Concepts -->
+    <section id="platforms" class="section bg-navy">
+      <div class="wrap">
+        <div class="section-head light-text">
+          <span class="kicker kicker-cyan">FEATURED PLATFORMS</span>
+          <h2>Scalable SaaS &amp; Ecosystem Concepts</h2>
+          <p class="lead">Illustrative platform architectures showcasing how Mitradeep brings specialized portals, CRMs, cloud ops, and fintech backends together.</p>
+        </div>
+
+        <div class="grid-2">
+          {% for pl in platforms %}
+          <article class="platform-card theme-{{ pl.theme }} reveal">
+            <div class="pl-preview" aria-hidden="true">
+              <div class="pl-bar"><i></i><i></i><i></i><span>{{ pl.tag }}</span></div>
+              <div class="pl-metrics">
+                {% for m_label, m_val in pl.metrics %}
+                <div><small>{{ m_label }}</small><strong>{{ m_val }}</strong></div>
+                {% endfor %}
+              </div>
+              <div class="pl-spark">
+                <b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+              </div>
+            </div>
+            <div class="pl-body">
+              <span class="pl-tag">{{ pl.tag }}</span>
+              <h3>{{ pl.title }}</h3>
+              <p>{{ pl.desc }}</p>
+              <div class="pl-foot">
+                <span class="pl-outcome">{{ pl.outcome }}</span>
+                <a href="#contact" data-service="Custom Software &amp; SaaS" data-note="Hi Mitradeep team, I am interested in a platform like {{ pl.title }}.">Discuss ↗</a>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="section bg-white">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">WHY MITRADEEP</span>
+          <h2>Built for Reliability, Speed &amp; Clarity</h2>
+          <p class="lead">Every project combines clean engineering practices with practical business understanding.</p>
+        </div>
+
+        <div class="grid-3">
+          {% for ic, title, desc in why_us %}
+          <article class="why-card reveal">
+            <span class="icon-box tone-blue">{{ icon(ic) }}</span>
+            <h3>{{ title }}</h3>
+            <p>{{ desc }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Step Delivery Process -->
+    <section id="process" class="section bg-slate">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">HOW WE WORK</span>
+          <h2>Our 6-Step Agile Delivery Process</h2>
+          <p class="lead">A transparent workflow from initial requirement discovery through launch and long-term support.</p>
+        </div>
+
+        <div class="process-grid">
+          {% for num, title, desc in process %}
+          <article class="step-card reveal">
+            <div class="step-top">
+              <span class="step-num">{{ num }}</span>
+              <span class="step-line" aria-hidden="true"></span>
+            </div>
+            <h3>{{ title }}</h3>
+            <p>{{ desc }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries Served -->
+    <section class="section bg-white">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">INDUSTRIES WE SERVE</span>
+          <h2>Software Shaped Around Real Workflows</h2>
+          <p class="lead">Purpose-built digital systems designed for regulated, high-volume, and customer-facing sectors.</p>
+        </div>
+
+        <div class="grid-3">
+          {% for ic, title, desc in industries %}
+          <article class="industry-card reveal">
+            <span class="icon-box tone-indigo">{{ icon(ic) }}</span>
+            <div>
+              <h3>{{ title }}</h3>
+              <p>{{ desc }}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials / Partner Perspectives -->
+    <section id="reviews" class="section bg-slate">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">PARTNER PERSPECTIVES</span>
+          <h2>What Teams Value Working With Us</h2>
+          <p class="lead">Illustrative feedback reflecting the outcomes our engineering and support workflow targets.</p>
+        </div>
+
+        <div class="grid-3">
+          {% for t in testimonials %}
+          <article class="review-card reveal">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“{{ t.quote }}”</blockquote>
+            <div class="reviewer">
+              <span class="avatar" aria-hidden="true">{{ t.initials }}</span>
+              <div>
+                <strong>{{ t.author }}</strong>
+                <small>{{ t.role }}</small>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section bg-white">
+      <div class="wrap faq-grid">
+        <div class="faq-side reveal">
+          <span class="kicker">FREQUENTLY ASKED QUESTIONS</span>
+          <h2>Got Questions? We Have Answers.</h2>
+          <p class="lead">Clear answers on timelines, customization, white-label launches, security, and ongoing technical support.</p>
+          <div class="faq-cta-card">
+            <strong>Still have a specific requirement?</strong>
+            <p>Share your idea and our team will suggest the right architecture or ready-made module.</p>
+            <a class="btn btn-primary btn-sm" href="#contact">Ask Our Team {{ icon('arrow') }}</a>
+          </div>
+        </div>
+
+        <div class="faq-list reveal">
+          {% for q, a in faqs %}
+          <details class="faq-item"{% if loop.first %} open{% endif %}>
+            <summary>
+              <span>{{ q }}</span>
+              <i aria-hidden="true">+</i>
+            </summary>
+            <div class="faq-ans">
+              <p>{{ a }}</p>
+            </div>
+          </details>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+      <div class="wrap cta-inner">
+        <div>
+          <span class="cta-kicker">LET’S BUILD TOGETHER</span>
+          <h2>Ready to Launch Your Website, App or Software Platform?</h2>
+          <p>Talk with our team for a tailored roadmap, live product demo, and transparent estimate.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-white btn-lg" href="#contact">Book Free Consultation {{ icon('arrow') }}</a>
+          <a class="btn btn-outline-light btn-lg" href="tel:+917742315274">{{ icon('phone') }} +91 7742315274</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-slate">
+      <div class="wrap contact-grid">
+        <div class="contact-info reveal">
+          <span class="kicker">GET IN TOUCH</span>
+          <h2>Request a Free Quote or Live Demo</h2>
+          <p class="lead">Tell us what you want to build or which ready-to-launch product fits your business.</p>
+
+          <div class="info-cards">
+            <div class="info-card info-copyable">
+              <a class="info-main" href="tel:+917742315274">
+                <span class="icon-box tone-blue">{{ icon('phone') }}</span>
+                <div><small>Call / Phone</small><strong>{{ contact_phone }}</strong></div>
+              </a>
+              <button type="button" class="copy-btn" data-copy="{{ contact_phone }}" aria-label="Copy phone number" title="Copy phone number">{{ icon('copy') }}</button>
+            </div>
+            <div class="info-card info-copyable">
+              <a class="info-main" href="mailto:{{ contact_email }}">
+                <span class="icon-box tone-cyan">{{ icon('mail') }}</span>
+                <div><small>Sales &amp; Enquiries</small><strong>{{ contact_email }}</strong></div>
+              </a>
+              <button type="button" class="copy-btn" data-copy="{{ contact_email }}" aria-label="Copy email address" title="Copy email address">{{ icon('copy') }}</button>
+            </div>
+            <a class="info-card" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">
+              <span class="icon-box tone-wa">{{ icon('whatsapp') }}</span>
+              <div><small>WhatsApp Quick Chat</small><strong>Chat on WhatsApp ({{ contact_phone }})</strong></div>
+            </a>
+            <div class="info-card">
+              <span class="icon-box tone-emerald">{{ icon('clock') }}</span>
+              <div><small>Service Availability</small><strong>India · Serving Clients Globally</strong></div>
+            </div>
+          </div>
+
+          <div class="next-steps">
+            <h3>What happens next?</h3>
+            <ol>
+              <li><span>1</span> We review your requirements and preferred service or product.</li>
+              <li><span>2</span> Our team schedules a quick discovery call or live demo walkthrough.</li>
+              <li><span>3</span> You receive a clear scope, milestone timeline, and cost estimate.</li>
+            </ol>
+          </div>
+        </div>
+
+        <form id="enquiry-form" action="/contact#contact" method="post" class="contact-form reveal" novalidate>
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-head">
+            <h3>Send Your Enquiry</h3>
+            <p>Fields marked * are required. Enquiries are saved securely in our database.</p>
+          </div>
+
+          {% if errors %}
+          <div class="alert alert-error" role="alert">
+            <ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+          </div>
+          {% endif %}
+          {% if success %}
+          <p role="status" class="alert alert-success">Thank you! Your enquiry has been saved{% if ref_id %} (Ref #{{ ref_id }}){% endif %}.</p>
+          {% endif %}
+
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Full name *</label>
+              <input id="name" name="name" value="{{ values.name }}" required maxlength="100" autocomplete="name" placeholder="Enter your full name">
+            </div>
+            <div class="field">
+              <label for="email">Email address *</label>
+              <input id="email" name="email" value="{{ values.email }}" type="email" required maxlength="254" autocomplete="email" placeholder="you@company.com">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="company">Company / Organization</label>
+              <input id="company" name="company" value="{{ values.company }}" maxlength="120" autocomplete="organization" placeholder="Optional">
+            </div>
+            <div class="field">
+              <label for="service">Service or Software *</label>
+              <select id="service" name="service" required>
+                <option value="">Select an option</option>
+                {% for option in options %}
+                <option value="{{ option }}"{% if values.service == option %} selected{% endif %}>{{ option }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="message">Project requirements *</label>
+              <span id="msg-count" class="char-count">0 / 2000</span>
+            </div>
+            <textarea id="message" name="message" rows="5" required minlength="10" maxlength="2000" placeholder="Briefly describe your goals, timeline, or features you need…">{{ values.message }}</textarea>
+          </div>
+
+          <small class="privacy-note">We use your details solely to respond to your enquiry. Please do not include passwords or sensitive credentials.</small>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">Send Enquiry {{ icon('arrow') }}</button>
+          <p id="form-feedback" class="form-feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Multi-Column Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="#home">
+            <span class="brand-mark" aria-hidden="true">M</span>
+            <span class="brand-text">
+              <strong>mitradeep<span class="brand-dot">.</span></strong>
+              <small>TECHNOLOGIES</small>
+            </span>
+          </a>
+          <p>Custom software development, mobile apps, cloud solutions, Salesforce &amp; ServiceNow, AI automation, digital growth, and ready-to-launch fintech &amp; enterprise platforms built to scale securely.</p>
+          <div class="footer-contact">
+            <a href="tel:+917742315274">{{ icon('phone') }} {{ contact_phone }}</a>
+            <a href="mailto:{{ contact_email }}">{{ icon('mail') }} {{ contact_email }}</a>
+            <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">{{ icon('whatsapp') }} WhatsApp Chat</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>IT Services</h4>
+          <ul>
+            {% for s in services %}
+            <li><a href="#contact" data-service="{{ s.title }}">{{ s.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <h4>Popular Products</h4>
+          <ul>
+            {% for p in products[:6] %}
+            <li><a href="#contact" data-service="{{ p.title }}">{{ p.title }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Mitradeep</a></li>
+            <li><a href="#products">All Software Products</a></li>
+            <li><a href="#platforms">Featured Platforms</a></li>
+            <li><a href="#process">How We Work</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© {{ year }} Mitradeep Technologies. All rights reserved.</p>
+        <p>Built with security-first architecture · Sample concepts and feedback are illustrative.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toasts & Floating Utilities -->
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <button id="scroll-top" class="scroll-top" type="button" aria-label="Back to top">↑</button>
+
+  <!-- Floating AI Agent & WhatsApp Action Stack -->
+  <div class="fab-stack">
+    <button id="ai-toggle" class="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel" aria-label="Open Mitradeep AI Assistant">
+      {{ icon('bot') }}
+      <span>Ask AI Agent</span>
+    </button>
+    <a class="whatsapp-fab" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with Mitradeep Technologies on WhatsApp">
+      {{ icon('whatsapp') }}
+      <span>WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Self-Contained AI Agent Chat Panel -->
+  <section id="ai-panel" class="ai-panel" data-csrf="{{ csrf }}" data-whatsapp="{{ whatsapp_url }}" aria-label="Mitradeep AI Assistant" hidden>
+    <header class="ai-head">
+      <div class="ai-head-info">
+        <span class="ai-avatar" aria-hidden="true">{{ icon('bot') }}</span>
+        <div>
+          <strong>Mitradeep AI Agent</strong>
+          <small><i class="pulse-dot" aria-hidden="true"></i> Instant Help · Online</small>
+        </div>
+      </div>
+      <button id="ai-close" class="ai-close" type="button" aria-label="Close AI Assistant">{{ icon('close') }}</button>
+    </header>
+
+    <div id="ai-messages" class="ai-messages" role="log" aria-live="polite">
+      <div class="ai-msg bot">
+        <p>Hello! I am the Mitradeep AI Agent. Ask me about our services (including Cloud-Based Solutions &amp; Salesforce / ServiceNow), ready-made software, pricing, timelines, or security.</p>
+      </div>
+    </div>
+
+    <div id="ai-chips" class="ai-chips">
+      <button type="button" data-q="What services do you offer?">All Services</button>
+      <button type="button" data-q="Tell me about Cloud-Based Solutions">Cloud Solutions</button>
+      <button type="button" data-q="Tell me about Salesforce &amp; ServiceNow">Salesforce &amp; ServiceNow</button>
+      <button type="button" data-q="Pricing &amp; Quote">Pricing</button>
+    </div>
+
+    <form id="ai-form" class="ai-form" autocomplete="off">
+      <label for="ai-input" class="sr-only">Ask a question</label>
+      <input id="ai-input" type="text" maxlength="400" placeholder="Ask in English or Hinglish…" required>
+      <button id="ai-send" type="submit" aria-label="Send message">{{ icon('send') }}</button>
+    </form>
+  </section>
+
+</body>
+</html>
