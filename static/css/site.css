@@ -1698,3 +1698,63 @@ img, svg { max-width: 100%; }
     animation: none !important;
   }
 }
+
+/* =====================================================================
+   CUSTOM MITRADEEP BRAND LOGO STYLING
+   ===================================================================== */
+.brand-mark-logo {
+  width: 48px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.brand-mark-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.brand:hover .brand-mark-logo {
+  transform: scale(1.05);
+}
+.brand-mark-logo.is-badged {
+  background: #ffffff;
+  width: 46px;
+  height: 46px;
+  padding: 2px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+[data-theme="dark"] .navbar .brand-mark-logo {
+  background: #ffffff;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.22);
+}
+.dash-logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.dash-logo-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.brand-dot {
+  color: #f97316;
+}
+@media (max-width: 860px) {
+  .brand-mark-logo { width: 42px; height: 38px; }
+  .brand-mark-logo.is-badged,
+  [data-theme="dark"] .navbar .brand-mark-logo { width: 40px; height: 40px; }
+}
