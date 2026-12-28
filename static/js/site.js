@@ -274,16 +274,60 @@
     });
   }
 
-  // Copy-to-Clipboard for Contact Cards
+  // Copy-to-Clipboard for Contact Cards with live checkmark state
   document.querySelectorAll('.copy-btn[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const val = btn.dataset.copy;
       try {
         await navigator.clipboard.writeText(val);
+        btn.classList.add('copied');
+        setTimeout(() => btn.classList.remove('copied'), 1800);
         toast('success', 'Copied', `${val} copied to clipboard.`);
       } catch (err) {
         toast('info', 'Contact', val);
       }
+    });
+  });
+
+  // Tactile Click Ripple Effect (respects prefers-reduced-motion)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.addEventListener('pointerdown', (event) => {
+      const target = event.target.closest(
+        '.btn, .filter-btn, .dash-tab, .theme-toggle, .copy-btn, .ai-chips button, .ai-action-btn, .ai-form button, .scroll-top'
+      );
+      if (!target || target.disabled) return;
+      if (getComputedStyle(target).overflow !== 'hidden') return;
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height) * 1.15;
+      const wave = document.createElement('span');
+      const isLight =
+        target.classList.contains('filter-btn') && !target.classList.contains('active')
+        || target.classList.contains('btn-white')
+        || target.classList.contains('theme-toggle')
+        || target.classList.contains('copy-btn')
+        || target.classList.contains('scroll-top')
+        || target.closest('.ai-chips');
+      wave.className = isLight ? 'ripple ripple-dark' : 'ripple';
+      wave.style.width = `${size}px`;
+      wave.style.height = `${size}px`;
+      wave.style.left = `${event.clientX - rect.left - size / 2}px`;
+      wave.style.top = `${event.clientY - rect.top - size / 2}px`;
+      target.append(wave);
+      setTimeout(() => wave.remove(), 600);
+    });
+  }
+
+  // Smooth Section Arrival Pulse on internal anchor clicks
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', () => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const section = document.querySelector(href);
+      if (!section || !section.matches('section')) return;
+      section.classList.remove('section-pulse');
+      void section.offsetWidth;
+      section.classList.add('section-pulse');
+      setTimeout(() => section.classList.remove('section-pulse'), 950);
     });
   });
 
@@ -412,7 +456,7 @@
 
   if (aiToggle && aiPanel && aiMessages && aiForm && aiInput && aiSend) {
     const aiCsrf = aiPanel.dataset.csrf || '';
-    const waUrl = aiPanel.dataset.whatsapp || 'https://wa.me/917742315274';
+    const waUrl = aiPanel.dataset.whatsapp || 'https://wa.me/918890427707';
 
     function setAiOpen(open) {
       aiPanel.hidden = !open;

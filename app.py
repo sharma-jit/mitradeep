@@ -32,9 +32,10 @@ _render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip()
 if _render_host and _render_host not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(_render_host)
 
-CONTACT_PHONE = '+91 7742315274'
+CONTACT_PHONE = '+91 88904 27707'
+CONTACT_PHONE_URI = '+918890427707'
 CONTACT_EMAIL = 'Sales@mitradeep.com'
-WHATSAPP_NUMBER = '917742315274'
+WHATSAPP_NUMBER = '918890427707'
 WHATSAPP_URL = (
     f"https://wa.me/{WHATSAPP_NUMBER}?text="
     + quote('Hi Mitradeep Technologies, I would like to enquire about your IT services and software solutions.')
@@ -691,6 +692,7 @@ def page(request: Request, errors=(), values=None, status=200, success=False, re
             csrf=token,
             whatsapp_url=WHATSAPP_URL,
             contact_phone=CONTACT_PHONE,
+            contact_phone_uri=CONTACT_PHONE_URI,
             contact_email=CONTACT_EMAIL,
             values=values or dict.fromkeys(FIELDS, ''),
             errors=errors,
@@ -706,8 +708,40 @@ def page(request: Request, errors=(), values=None, status=200, success=False, re
 
 
 @app.get('/healthz')
+@app.get('/ok')
 def healthz():
     return JSONResponse({'status': 'ok', 'service': 'mitradeep'}, headers={'Cache-Control': 'no-store'})
+
+
+# Short, clean URL redirects
+_SHORT_SECTIONS = {
+    'services': '/#services',
+    'products': '/#products',
+    'cloud': '/#services',
+    'salesforce': '/#services',
+    'servicenow': '/#services',
+    'ai': '/#services',
+    'platforms': '/#platforms',
+    'process': '/#process',
+    'about': '/#about',
+    'faq': '/#faq',
+    'contact': '/#contact',
+    'quote': '/#contact',
+}
+
+
+@app.get('/wa')
+@app.get('/whatsapp')
+def whatsapp_redirect():
+    return RedirectResponse(WHATSAPP_URL, status_code=302)
+
+
+@app.get('/{slug}')
+def short_route(slug: str):
+    target = _SHORT_SECTIONS.get(slug.lower())
+    if target:
+        return RedirectResponse(target, status_code=302)
+    return HTMLResponse('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Not Found — Mitradeep</title></head><body><h1>404 — Page not found</h1><p><a href="/">Go to Mitradeep home</a></p></body></html>', status_code=404)
 
 
 @app.get('/', response_class=HTMLResponse)
